@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 560" width="900" height="560">
+  <!-- The trailer's end card: mark, "Nava OS", "Simple. Fluid. Yours." -->
+  <image href="logo.svg" x="390" y="20" width="120" height="120"/>
+  <text x="450" y="300" text-anchor="middle" font-family="Inter" font-size="132" letter-spacing="-3">
+    <tspan font-weight="700" fill="#1b1f3b">Nava</tspan><tspan font-weight="300" fill="#6c7493" dx="26">OS</tspan>
+  </text>
+  <text x="450" y="390" text-anchor="middle" font-family="Inter" font-size="38" font-weight="500" fill="#2a2f4a">
+    Simple. Fluid. <tspan fill="#8a74e8">Yours.</tspan>
+  </text>
+</svg>

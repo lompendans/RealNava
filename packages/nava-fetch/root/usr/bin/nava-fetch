@@ -1,0 +1,17 @@
+#!/bin/sh
+# nava-fetch — system summary in the Nava terminal style.
+. /etc/os-release 2>/dev/null
+b='\033[38;2;123;140;240m'; d='\033[38;5;245m'; r='\033[0m'; w='\033[1m'
+mem=$(awk '/MemTotal/{printf "%.1f GB", $2/1048576}' /proc/meminfo)
+cpu=$(awk -F: '/model name/{gsub(/^ +/,"",$2); print $2; exit}' /proc/cpuinfo)
+up=$(uptime -p 2>/dev/null | sed 's/^up //')
+pk=$(navapkg list 2>/dev/null | grep -vc 'no packages')
+printf "\n"
+printf "${b}      /\\        ${r}${w}%s${r}\n" "${PRETTY_NAME:-Nava OS}"
+printf "${b}     /  \\  /\\   ${r}${d}kernel ${r} %s · %s\n" "$(uname -r)" "$(uname -m)"
+printf "${b}    /    \\/  \\  ${r}${d}shell  ${r} %s\n" "$(basename "$SHELL")"
+printf "${b}   /      \\   \\ ${r}${d}desktop${r} nava-shell · Hyprland\n"
+printf "${b}  /________\\___\\${r}${d}cpu    ${r} %s\n" "$cpu"
+printf "                  ${d}memory ${r} %s\n" "$mem"
+printf "                  ${d}uptime ${r} %s\n" "$up"
+printf "                  ${d}navapkg${r} %s packages\n\n" "$pk"

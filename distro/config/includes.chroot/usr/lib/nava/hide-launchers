@@ -1,0 +1,14 @@
+#!/bin/sh
+# Hide stock launchers that Nava replaces with its own names (Terminal,
+# Settings, Install Nava OS). The plain "Editor" arrives with
+# `navapkg install editor`. Safe to run repeatedly.
+mkdir -p /usr/local/share/applications
+for f in foot.desktop footclient.desktop foot-server.desktop org.gnome.TextEditor.desktop \
+         install-debian.desktop calamares-install-debian.desktop calamares.desktop \
+         blueman-adapters.desktop nwg-displays.desktop hyprland-share-picker.desktop; do
+    if [ -f "/usr/share/applications/$f" ]; then
+        sed -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
+            "/usr/share/applications/$f" > "/usr/local/share/applications/$f"
+    fi
+done
+update-desktop-database -q /usr/share/applications /usr/local/share/applications 2>/dev/null || true

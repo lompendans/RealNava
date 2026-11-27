@@ -1,0 +1,4 @@
+name = "editor"
+version = "2.4.1"
+description = "Editor — a calm, distraction-free text and Markdown editor for Nava"
+deb_depends = ["gnome-text-editor"]

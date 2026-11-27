@@ -1,0 +1,18 @@
+/* Nava glass tint for GTK4 / libadwaita apps. Hyprland blurs what's behind. */
+@define-color accent_bg_color #6f86ee;
+@define-color accent_color #5a72e0;
+@define-color window_bg_color rgba(247, 248, 253, 0.88);
+@define-color view_bg_color rgba(255, 255, 255, 0.74);
+@define-color headerbar_bg_color rgba(247, 248, 253, 0.74);
+@define-color sidebar_bg_color rgba(238, 241, 252, 0.70);
+@define-color card_bg_color rgba(255, 255, 255, 0.70);
+
+:root {
+  --accent-bg-color: #6f86ee;
+  --accent-color: #5a72e0;
+  --window-bg-color: rgba(247, 248, 253, 0.88);
+  --view-bg-color: rgba(255, 255, 255, 0.74);
+  --headerbar-bg-color: rgba(247, 248, 253, 0.74);
+  --sidebar-bg-color: rgba(238, 241, 252, 0.70);
+  --card-bg-color: rgba(255, 255, 255, 0.70);
+}

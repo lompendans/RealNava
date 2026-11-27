@@ -1,0 +1,13 @@
+[package]
+name = "nava-shell"
+version = "1.0.0"
+edition = "2021"
+description = "Nava desktop: bar, dock, control center, command bar, lock screen, overview, settings"
+license = "MIT"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.10", features = ["v4_14"] }
+gtk4-layer-shell = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"

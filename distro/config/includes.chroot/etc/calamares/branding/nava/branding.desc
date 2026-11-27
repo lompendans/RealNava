@@ -1,0 +1,38 @@
+---
+componentName:   nava
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,600px
+windowPlacement: center
+
+strings:
+    productName:         Nava OS
+    shortProductName:    Nava
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       Nava OS 1.0
+    shortVersionedName:  Nava 1.0
+    bootloaderEntryName: Nava OS
+    productUrl:          https://www.debian.org
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://bugs.debian.org
+    releaseNotesUrl:     https://www.debian.org/releases/forky/releasenotes
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#e9ecfa"
+   SidebarText:              "#1e2235"
+   SidebarTextCurrent:       "#1e2235"
+   SidebarBackgroundCurrent: "#ffffff"

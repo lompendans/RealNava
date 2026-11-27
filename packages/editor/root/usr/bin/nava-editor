@@ -1,0 +1,3 @@
+#!/bin/sh
+# Nava Editor: GNOME Text Editor with the Nava style sheet and app identity.
+exec gnome-text-editor "$@"

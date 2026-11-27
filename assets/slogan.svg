@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <text x="96" y="330" font-family="Inter" font-size="76" font-weight="600" letter-spacing="-2" fill="#1b1f3b">Own kernel.</text>
+  <text x="96" y="420" font-family="Inter" font-size="76" font-weight="600" letter-spacing="-2" fill="#1b1f3b">Own packages.</text>
+  <text x="96" y="510" font-family="Inter" font-size="76" font-weight="600" letter-spacing="-2" fill="#1b1f3b">One command.</text>
+  <text x="100" y="580" font-family="JetBrains Mono" font-size="22" fill="#5d6380">nava ~ navapkg install editor</text>
+</svg>

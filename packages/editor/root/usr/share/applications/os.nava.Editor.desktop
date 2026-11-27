@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Editor
+Comment=Write notes, Markdown and code
+Exec=nava-editor %U
+Icon=os.nava.Editor
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;
+Keywords=text;markdown;notes;code;write;
+StartupWMClass=org.gnome.TextEditor

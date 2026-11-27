@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="3840" height="2160">
+  <!-- Nava wallpaper, vector redraw of assets/wallpaper.png: pastel sky, five glass peaks. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.55">
+      <stop offset="0" stop-color="#b9cdf2"/>
+      <stop offset=".38" stop-color="#e8e7f8"/>
+      <stop offset=".72" stop-color="#e9d8ee"/>
+      <stop offset="1" stop-color="#f2d2df"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".38" cy=".08" r=".55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#c9c3ea" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c3bde4" stop-opacity=".55"/>
+    </linearGradient>
+
+    <linearGradient id="gLilac" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#eeeafb" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#c2bcee" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#b5b0e6" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#e2ecfb" stop-opacity=".9"/>
+      <stop offset=".35" stop-color="#b6cbef" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#a9b6e8" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="gCream" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#f6ece8" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#e6d9df" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#cfc5e2" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#faeef4" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ecd3e3" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#d5c4e3" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="gRight" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#f3eef9" stop-opacity=".88"/>
+      <stop offset=".45" stop-color="#d8cdec" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#c7bce5" stop-opacity=".85"/>
+    </linearGradient>
+
+    <!-- soft light bloom along each white rim -->
+    <filter id="rim" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <!-- fine grain so gradients never band -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .035 0"/>
+    </filter>
+
+    <!-- Peaks: rounded apex, steep inner side, long outer slope -->
+    <path id="pLilac" d="M -80 860 C 120 520, 300 230, 400 190 C 460 166, 520 168, 585 205 C 820 340, 1200 760, 1420 1140 L -80 1140 Z"/>
+    <path id="pBlue"  d="M 520 1140 C 640 700, 780 300, 860 140 C 895 82, 960 84, 1010 118 C 1250 280, 1640 760, 1880 1140 Z"/>
+    <path id="pCream" d="M -120 1140 C 40 820, 190 520, 300 445 C 345 412, 410 420, 470 455 C 700 590, 900 860, 1010 1140 Z"/>
+    <path id="pPink"  d="M 870 1140 C 960 840, 1110 470, 1215 330 C 1260 270, 1330 262, 1400 290 C 1620 380, 1840 520, 2000 640 L 2000 1140 Z"/>
+    <path id="pRight" d="M 1230 1140 C 1330 880, 1480 600, 1610 460 C 1660 410, 1720 408, 1785 430 C 1880 462, 1960 520, 2000 560 L 2000 1140 Z"/>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- back to front -->
+  <g>
+    <use href="#pBlue" fill="url(#gBlue)"/>
+    <use href="#pBlue" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="7" filter="url(#rim)"/>
+    <use href="#pBlue" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="2"/>
+  </g>
+  <g>
+    <use href="#pLilac" fill="url(#gLilac)"/>
+    <use href="#pLilac" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="7" filter="url(#rim)"/>
+    <use href="#pLilac" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="2"/>
+  </g>
+  <g>
+    <use href="#pPink" fill="url(#gPink)"/>
+    <use href="#pPink" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="7" filter="url(#rim)"/>
+    <use href="#pPink" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="2"/>
+  </g>
+  <g>
+    <use href="#pRight" fill="url(#gRight)"/>
+    <use href="#pRight" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="7" filter="url(#rim)"/>
+    <use href="#pRight" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="2"/>
+  </g>
+  <g>
+    <use href="#pCream" fill="url(#gCream)"/>
+    <use href="#pCream" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="7" filter="url(#rim)"/>
+    <use href="#pCream" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="2"/>
+  </g>
+
+  <!-- haze at the base, like the original -->
+  <rect width="1920" height="1080" fill="url(#floor)"/>
+  <ellipse cx="1180" cy="1000" rx="520" ry="120" fill="#f3e9f2" opacity=".35" filter="url(#soft)"/>
+  <rect width="1920" height="1080" filter="url(#grain)"/>
+</svg>

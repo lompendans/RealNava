@@ -1,0 +1,7 @@
+# Bootloader packages placed in the ISO's package pool so the installer can
+# set up GRUB on a UEFI machine without a network connection.
+# (grub-pc conflicts with grub-efi-amd64, so legacy-BIOS installs fetch it online.)
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+efibootmgr

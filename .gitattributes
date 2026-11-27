@@ -1,0 +1,8 @@
+# Everything that ends up inside the Linux image must keep LF line endings.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.pf2 binary
+*.nava binary

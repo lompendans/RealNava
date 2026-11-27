@@ -1,0 +1,62 @@
+#!/bin/sh
+# Turns the Debian chroot into Nava OS.
+set -e
+
+# ---------------------------------------------------------------- identity
+dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+cat > /usr/lib/os-release <<'EOF'
+PRETTY_NAME="Nava OS 1.0"
+NAME="Nava OS"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=forky
+ID=nava
+ID_LIKE=debian
+ANSI_COLOR="38;2;123;140;240"
+LOGO=nava
+EOF
+ln -sf ../usr/lib/os-release /etc/os-release
+printf 'Nava OS 1.0 \\n \\l\n\n' > /etc/issue
+echo 'Nava OS 1.0' > /etc/issue.net
+
+# ---------------------------------------------------------------- locale
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+
+# ---------------------------------------------------------------- permissions
+chmod 0755 /usr/bin/nava-session /usr/bin/nava-shell /usr/bin/navapkg /usr/bin/nava-install \
+           /usr/lib/nava/greetd-setup /usr/lib/nava/hide-launchers
+
+# ---------------------------------------------------------------- shell prompt: "nava ~ "
+cat >> /etc/skel/.bashrc <<'EOF'
+
+# Nava prompt
+PS1='\[\e[38;2;123;140;240m\]\h\[\e[0m\] \[\e[38;2;138;144;168m\]\w\[\e[0m\] '
+alias ls='ls --color=auto'
+alias ll='ls -lh --color=auto'
+EOF
+
+# ---------------------------------------------------------------- launchers
+sh /usr/lib/nava/hide-launchers
+rm -f /etc/xdg/autostart/calamares-desktop-icon.desktop
+
+# ---------------------------------------------------------------- GNOME/GTK defaults
+glib-compile-schemas /usr/share/glib-2.0/schemas
+
+# ---------------------------------------------------------------- boot splash
+plymouth-set-default-theme nava || true
+
+# ---------------------------------------------------------------- installer
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i -e 's/^branding: .*/branding: nava/' \
+           -e '/^\s*- displaymanager\s*$/d' /etc/calamares/settings.conf
+fi
+
+# ---------------------------------------------------------------- services
+systemctl enable greetd.service nava-greetd-setup.service NetworkManager.service bluetooth.service || true
+systemctl set-default graphical.target
+
+# ---------------------------------------------------------------- navapkg
+mkdir -p /var/cache/navapkg /var/lib/navapkg/installed
+navapkg update >/dev/null

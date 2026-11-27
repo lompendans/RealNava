@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- RealNava repo logo: the Nava peaks, made solid ("real"), with a terminal prompt
+       and a check seal. Distinct from the Nava OS mark. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2f52"/>
+      <stop offset="1" stop-color="#1b1e33"/>
+    </linearGradient>
+    <linearGradient id="peakA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c6fb"/>
+      <stop offset="1" stop-color="#6f86ee"/>
+    </linearGradient>
+    <linearGradient id="peakB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3e3f4"/>
+      <stop offset=".6" stop-color="#c9b6ec"/>
+      <stop offset="1" stop-color="#a48be0"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fdcb6"/>
+      <stop offset="1" stop-color="#3fb488"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="58"/></clipPath>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <!-- prompt -->
+    <path d="M44 66l20 16-20 16" fill="none" stroke="#7b8cf0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="91" width="34" height="9" rx="4.5" fill="#7b8cf0"/>
+    <!-- peaks -->
+    <path d="M110 252 C 124 170, 140 122, 158 100 C 170 86, 182 92, 192 112 C 206 140, 222 196, 236 252 Z"
+          fill="url(#peakB)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+    <path d="M24 252 C 40 202, 58 166, 78 144 C 94 126, 110 128, 122 146 C 138 172, 154 212, 168 252 Z"
+          fill="url(#peakA)" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
+    <rect x="8" y="8" width="240" height="120" fill="url(#shine)"/>
+  </g>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="56.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+
+  <!-- "it's real" check seal -->
+  <circle cx="200" cy="62" r="30" fill="url(#seal)" stroke="#1b1e33" stroke-width="6"/>
+  <path d="M187 62l9 9 17-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

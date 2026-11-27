@@ -1,0 +1,11 @@
+[Unit]
+Description=Nava OS sign-in configuration
+After=live-config.service local-fs.target
+Before=greetd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/nava/greetd-setup
+
+[Install]
+WantedBy=greetd.service

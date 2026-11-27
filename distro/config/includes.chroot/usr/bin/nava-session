@@ -1,0 +1,38 @@
+#!/bin/sh
+# Start a Nava desktop session (Hyprland + nava-shell).
+# Hyprland sets XDG_CURRENT_DESKTOP itself.
+export XDG_SESSION_TYPE=wayland
+export MOZ_ENABLE_WAYLAND=1
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+case "${LANG:-C}" in C|POSIX) export LANG=en_US.UTF-8 ;; esac
+
+virt=$(systemd-detect-virt 2>/dev/null || echo none)
+if [ "$virt" != "none" ]; then
+    # VMs report odd physical screen sizes; render at 1x instead of guessing a scale.
+    export NAVA_VIRT=1
+    # Software-rendered VMs (no GPU render node) get a lighter look: no blur.
+    # VMs with 3D acceleration (VirtualBox VMSVGA 3D, QEMU virgl) keep full glass.
+    if ! ls /dev/dri/renderD* >/dev/null 2>&1; then
+        export NAVA_VM=1
+    fi
+    # GTK4's GL renderer fails on VirtualBox/VMware's vmwgfx driver; Vulkan works.
+    case "$virt" in oracle|vmware) export GSK_RENDERER=vulkan ;; esac
+fi
+
+# navapkg installs per-user apps into ~/.local. Create the folders before the
+# desktop starts so the app list watches them and their commands are on PATH.
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Accounts created before Nava's defaults existed get them on first login.
+for f in hypr/hyprland.lua hypr/hyprlock.conf hypr/hypridle.conf mako/config gtk-4.0/gtk.css gtk-3.0/gtk.css; do
+    if [ ! -e "$HOME/.config/$f" ] && [ -e "/etc/skel/.config/$f" ]; then
+        mkdir -p "$HOME/.config/$(dirname "$f")"
+        cp "/etc/skel/.config/$f" "$HOME/.config/$f"
+    fi
+done
+
+if command -v start-hyprland >/dev/null 2>&1; then
+    exec start-hyprland
+fi
+exec Hyprland

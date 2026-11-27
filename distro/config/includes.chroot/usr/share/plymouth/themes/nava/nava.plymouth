@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nava
+Description=Nava OS boot splash — Simple. Fluid. Yours.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nava
+ScriptFile=/usr/share/plymouth/themes/nava/nava.script

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Writes /etc/greetd/config.toml at boot.
+#  - Live session: sign the "nava" user straight in (the lock-screen greeting shows first).
+#  - Installed system: tuigreet sign-in that starts the Nava session.
+conf=/etc/greetd/config.toml
+greeter="tuigreet --time --remember --asterisks --greeting 'Welcome to Nava OS' --cmd nava-session"
+
+{
+    echo '[terminal]'
+    echo 'vt = 7'
+    echo
+    echo '[default_session]'
+    echo "command = \"$greeter\""
+    echo 'user = "_greetd"'
+    if grep -qw 'boot=live' /proc/cmdline && id nava >/dev/null 2>&1; then
+        echo
+        echo '[initial_session]'
+        echo 'command = "nava-session"'
+        echo 'user = "nava"'
+    fi
+} > "$conf.tmp" && mv "$conf.tmp" "$conf"

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Nava OS
+Comment=Install Nava OS on this computer
+Exec=nava-install
+Icon=system-software-install
+Terminal=false
+Categories=System;
+Keywords=installer;calamares;install;disk;

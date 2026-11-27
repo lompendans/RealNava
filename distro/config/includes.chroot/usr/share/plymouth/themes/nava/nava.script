@@ -1,0 +1,74 @@
+# Nava OS boot splash: wallpaper, the Nava mark and wordmark, a thin progress line.
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+Window.SetBackgroundTopColor(0.80, 0.85, 0.96);
+Window.SetBackgroundBottomColor(0.93, 0.86, 0.92);
+
+bg_image = Image("background.png");
+bg = Sprite(bg_image.Scale(W, H));
+bg.SetZ(-100);
+
+mark_image = Image("mark.png");
+scale = 1;
+if (W < 1280) scale = 0.7;
+mark_scaled = mark_image.Scale(mark_image.GetWidth() * scale, mark_image.GetHeight() * scale);
+mark = Sprite(mark_scaled);
+mark.SetX(W / 2 - mark_scaled.GetWidth() / 2);
+mark.SetY(H / 2 - mark_scaled.GetHeight() / 2 - H * 0.04);
+mark.SetZ(10);
+mark.SetOpacity(0);
+
+track_w = 160 * scale;
+track_image = Image("track.png").Scale(track_w, 3);
+track = Sprite(track_image);
+track.SetX(W / 2 - track_w / 2);
+track.SetY(H * 0.80);
+track.SetZ(10);
+
+fill_src = Image("fill.png");
+fill = Sprite();
+fill.SetX(W / 2 - track_w / 2);
+fill.SetY(H * 0.80);
+fill.SetZ(11);
+
+fade = 0;
+fun refresh_callback() {
+    if (fade < 1) {
+        fade += 0.04;
+        if (fade > 1) fade = 1;
+        mark.SetOpacity(fade);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun progress_callback(duration, progress) {
+    w = Math.Int(track_w * progress);
+    if (w < 3) w = 3;
+    fill.SetImage(fill_src.Scale(w, 3));
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# Encrypted disks: show a password prompt.
+prompt = Sprite();
+bullets = Sprite();
+fun display_password_callback(text, count) {
+    p = Image.Text(text, 0.12, 0.13, 0.21, 1, "Inter 13");
+    prompt.SetImage(p);
+    prompt.SetX(W / 2 - p.GetWidth() / 2);
+    prompt.SetY(H * 0.68);
+    prompt.SetOpacity(1);
+    s = "";
+    for (i = 0; i < count; i++) s += "•";
+    b = Image.Text(s, 0.12, 0.13, 0.21, 1, "Inter 18");
+    bullets.SetImage(b);
+    bullets.SetX(W / 2 - b.GetWidth() / 2);
+    bullets.SetY(H * 0.68 + 30);
+    bullets.SetOpacity(1);
+}
+fun display_normal_callback() {
+    prompt.SetOpacity(0);
+    bullets.SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

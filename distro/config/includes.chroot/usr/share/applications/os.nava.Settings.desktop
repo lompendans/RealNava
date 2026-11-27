@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Appearance, wallpaper, network, sound and software
+Exec=nava-shell settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;
+Keywords=preferences;wallpaper;accent;wifi;bluetooth;sound;display;about;
+StartupWMClass=os.nava.Settings

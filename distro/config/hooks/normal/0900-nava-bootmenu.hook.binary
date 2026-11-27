@@ -1,0 +1,85 @@
+#!/bin/sh
+# Brand the ISO boot menus (BIOS isolinux + UEFI GRUB). Runs inside binary/.
+set -e
+
+for f in $(find boot isolinux -type f -name '*.cfg' 2>/dev/null); do
+    sed -i -e 's/Live system/Nava OS/g' \
+           -e 's/Debian GNU\/Linux/Nava OS/g' \
+           -e 's/Nava OS (amd64)/Nava OS 1.0/g' \
+           -e 's/(amd64 fail-safe mode)/— safe graphics/g' "$f"
+done
+
+# ---- UEFI (GRUB): full-HD splash, smooth Inter font, centred menu
+if [ -f nava-grub-splash.png ] && [ -d boot/grub ]; then
+    cp nava-grub-splash.png boot/grub/splash.png
+    rm -f nava-grub-splash.png
+    if [ -f boot/grub/config.cfg ]; then
+        sed -i 's/set gfxmode=800x600/set gfxmode=1920x1080,1600x900,1366x768,1280x800,auto/' boot/grub/config.cfg
+        if [ -f boot/grub/fonts/nava-26.pf2 ]; then
+            sed -i '/^insmod gfxterm/i loadfont /boot/grub/fonts/nava-26.pf2' boot/grub/config.cfg
+        fi
+    fi
+    t=boot/grub/live-theme/theme.txt
+    if [ -f "$t" ]; then
+        cat > "$t" <<'EOF'
+# Nava OS boot menu
+desktop-image: "../splash.png"
+desktop-color: "#e6e4f6"
+title-text: ""
+message-font: "Nava Regular 26"
+message-color: "#1e2235"
+terminal-font: "Nava Regular 26"
+
++ boot_menu {
+        left = 34%
+        width = 32%
+        top = 58%
+        height = 30%
+        item_font = "Nava Regular 26"
+        item_color = "#5d6380"
+        selected_item_font = "Nava Regular 26"
+        selected_item_color = "#1e2235"
+        item_height = 44
+        item_padding = 6
+        item_spacing = 14
+        icon_width = 0
+        icon_height = 0
+        item_icon_space = 0
+        selected_item_pixmap_style = "sel_*.png"
+}
+
++ label {
+        top = 100%-60
+        left = 0
+        width = 100%
+        height = 30
+        text = "Enter to start  ·  E to edit  ·  C for a command line"
+        align = "center"
+        color = "#7a8099"
+        font = "Nava Regular 26"
+}
+
++ progress_bar {
+        id = "__timeout__"
+        left = 42%
+        width = 16%
+        top = 90%
+        height = 4
+        fg_color = "#6f86ee"
+        bg_color = "#dfe3f6"
+        border_color = "#dfe3f6"
+        text = ""
+}
+EOF
+        # Rounded white highlight behind the selected entry (9-slice pixmaps).
+        if [ -f sel_c.png ]; then
+            mv sel_*.png boot/grub/live-theme/
+        fi
+    fi
+fi
+
+# ---- BIOS (isolinux): 640x480 is the most it supports
+if [ -f nava-splash.png ]; then
+    [ -e isolinux/splash.png ] && cp nava-splash.png isolinux/splash.png
+    rm -f nava-splash.png
+fi

@@ -1,0 +1,4 @@
+# navapkg repositories. The first repo wins when two ship the same package.
+[[repo]]
+name = "nava-core"
+url = "file:///usr/share/navapkg/repo"

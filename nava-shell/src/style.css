@@ -1,0 +1,281 @@
+/* Nava OS — "Calm by default. Glass by design."
+ * Hyprland blurs everything behind these surfaces (see hyprland.lua layer rules);
+ * GTK paints the tint, the specular edge and the soft shadow.
+ * Motion: standard curve cubic-bezier(.2,.8,.2,1). Type: Inter, scale x1.2.
+ * `accent` is defined at load time from the user's accent choice. */
+
+@define-color ink #1e2235;
+@define-color ink2 #5d6380;
+@define-color ink3 #8a90a8;
+@define-color mint #4fc79a;
+@define-color glass rgba(255, 255, 255, 0.40);
+@define-color glass_hi rgba(255, 255, 255, 0.62);
+@define-color edge rgba(255, 255, 255, 0.75);
+
+* {
+  font-family: "Inter", "Inter Variable", sans-serif;
+  color: @ink;
+  -gtk-icon-shadow: none;
+}
+
+window.nava-surface,
+window.nava-surface.background {
+  background: transparent;
+}
+
+.tnum { font-feature-settings: "tnum"; }
+
+/* ---------- glass material ---------- */
+.glass {
+  background-color: @glass;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.0) 55%);
+  border: 1px solid @edge;
+  box-shadow:
+    0 10px 30px rgba(60, 70, 130, 0.16),
+    0 1px 2px rgba(60, 70, 130, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+}
+.dark .glass {
+  background-color: rgba(30, 34, 53, 0.45);
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%);
+  border-color: rgba(255,255,255,0.18);
+}
+.dark * { color: #eef0fa; }
+
+/* ---------- top bar ---------- */
+.bar { padding: 8px 10px 4px 10px; min-height: 30px; }
+.pill {
+  border-radius: 999px;
+  padding: 5px 14px;
+  min-height: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+button.pill { background-color: @glass; }
+button.pill:hover { background-color: @glass_hi; }
+.kbd-a { font-weight: 700; font-size: 13px; }
+.bar-center { padding: 0 8px; }
+.bar-title { font-size: 13px; font-weight: 500; color: @ink2; }
+button.dot {
+  min-width: 6px; min-height: 6px;
+  padding: 0; margin: 0;
+  border-radius: 99px;
+  background: rgba(30, 34, 53, 0.22);
+  border: none; box-shadow: none;
+  transition: all 220ms cubic-bezier(.2,.8,.2,1);
+}
+button.dot.occupied { background: rgba(30, 34, 53, 0.42); }
+button.dot.active { background: @accent; min-width: 6px; }
+button.dot:hover { background: shade(@accent, 1.1); }
+
+.batt {
+  min-width: 20px; min-height: 9px;
+  border: 1.5px solid @ink;
+  border-radius: 3.5px;
+  padding: 1px;
+}
+.batt-fill { background: @ink; border-radius: 1.5px; min-height: 7px; }
+.batt.charging .batt-fill { background: @mint; }
+
+/* ---------- dock ---------- */
+.dock {
+  border-radius: 22px;
+  padding: 7px 8px 3px 8px;
+}
+button.dock-item {
+  padding: 2px 3px 0 3px;
+  border-radius: 14px;
+  background: transparent;
+  border: none; box-shadow: none;
+  transition: all 200ms cubic-bezier(.2,.8,.2,1);
+}
+button.dock-item:hover { background: rgba(255,255,255,0.35); margin-top: -4px; }
+button.dock-item:active { opacity: .8; }
+.run-dot { min-width: 4px; min-height: 4px; border-radius: 99px; background: transparent; }
+.run-dot.on { background: @ink2; }
+separator.dock-sep {
+  margin: 8px 4px 10px 4px;
+  min-width: 1px;
+  background: rgba(30, 34, 53, 0.15);
+}
+
+/* ---------- popups (shared) ---------- */
+.catcher { background: transparent; }
+.overview-catcher { background: rgba(236, 238, 250, 0.30); }
+/* Panels are fully opaque from their first frame; the compositor animates
+   them in (Hyprland layersIn). Starting at opacity 0 made Hyprland treat the
+   surface as invisible and never deliver the frame that would fade it in. */
+.popup { opacity: 1; }
+
+/* ---------- control center ---------- */
+.cc { border-radius: 26px; padding: 14px; }
+.tile {
+  background-color: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 20px;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.dark .tile { background-color: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+button.cc-row, button.tile {
+  background-color: transparent;
+  border: none; box-shadow: none;
+  padding: 6px 4px;
+  min-width: 220px;
+}
+button.tile { background-color: rgba(255,255,255,0.46); border: 1px solid rgba(255,255,255,0.8); padding: 12px 14px; min-width: 200px; }
+.cc-title { font-size: 15px; font-weight: 600; }
+.cc-sub { font-size: 12px; color: @ink2; }
+.round {
+  min-width: 36px; min-height: 36px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 2px 6px rgba(60,70,130,0.12);
+}
+.round image { margin: 0 10px; }
+.round image.white { opacity: 0; margin-left: -26px; }
+.on .round { background-image: linear-gradient(160deg, shade(@accent, 1.18), @accent); }
+.on .round image.white { opacity: 1; }
+.on .round image.ink { opacity: 0; }
+button.qbtn { background: transparent; border: none; box-shadow: none; padding: 0; }
+button.qbtn .round { min-width: 52px; min-height: 52px; }
+button.qbtn .round image { margin: 0 18px; }
+button.qbtn .round image.white { margin-left: -34px; }
+.slider-row {
+  background: rgba(255,255,255,0.65);
+  border-radius: 99px;
+  padding: 4px 12px;
+}
+scale { padding: 8px 0; }
+scale trough { min-height: 4px; border-radius: 99px; background: rgba(30,34,53,0.12); }
+scale highlight { border-radius: 99px; background-image: linear-gradient(90deg, shade(@accent, 1.15), @accent); }
+scale slider {
+  min-width: 18px; min-height: 18px; margin: -8px;
+  border-radius: 99px; background: #fff;
+  border: none;
+  box-shadow: 0 1px 4px rgba(30,34,53,0.30);
+}
+.batt-row {
+  background: rgba(255,255,255,0.65);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+progressbar.batt-bar trough { min-height: 4px; border-radius: 99px; background: rgba(30,34,53,0.12); }
+progressbar.batt-bar progress { min-height: 4px; border-radius: 99px; background: @mint; }
+
+/* ---------- command bar ---------- */
+.launcher { border-radius: 22px; padding: 10px; min-width: 520px; }
+.search { padding: 6px 10px 10px 10px; }
+entry.search-entry {
+  background: transparent;
+  border: none; box-shadow: none; outline: none;
+  font-size: 15px;
+  min-height: 24px;
+  caret-color: @accent;
+}
+entry.search-entry > text > placeholder { color: @ink3; }
+list.results { background: transparent; }
+list.results row {
+  border-radius: 12px;
+  padding: 6px 8px;
+  margin: 1px 0;
+  transition: background 120ms ease;
+}
+list.results row:hover { background: rgba(255,255,255,0.35); }
+list.results row:selected {
+  background-image: linear-gradient(90deg, shade(@accent, 1.12), @accent);
+}
+list.results row:selected label { color: #fff; }
+.result-icon {
+  min-width: 26px; min-height: 26px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.75);
+}
+.result-icon image { margin: 4px; }
+.result-name { font-size: 14px; font-weight: 500; }
+.result-tag { font-size: 11px; color: @ink3; }
+
+/* ---------- greeter (lock screen look) ---------- */
+.greeter { background: #dfe3f6; }
+.greeter > box { transition: opacity 380ms cubic-bezier(.2,.8,.2,1), transform 420ms cubic-bezier(.2,.8,.2,1); }
+.greeter.leaving > box { opacity: 0; transform: translateY(-80px); }
+.greeter.leaving > picture { opacity: 0; transition: opacity 400ms cubic-bezier(.2,.8,.2,1); }
+.greeter-lock { margin-top: 46px; }
+.greeter-time {
+  margin-top: 26px;
+  font-size: 148px;
+  font-weight: 200;
+  letter-spacing: -2px;
+  color: rgba(255,255,255,0.97);
+  text-shadow: 0 2px 30px rgba(80,90,160,0.18);
+  font-feature-settings: "tnum";
+}
+.greeter-date { font-size: 24px; font-weight: 500; color: rgba(255,255,255,0.95); text-shadow: 0 1px 12px rgba(80,90,160,0.2); }
+.greeter-hint { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.92); }
+.home-bar { min-width: 140px; min-height: 5px; border-radius: 99px; background: rgba(255,255,255,0.9); }
+
+/* ---------- overview ---------- */
+.overview { padding: 20px; }
+button.desk {
+  min-width: 300px; min-height: 180px;
+  border-radius: 18px;
+  padding: 10px;
+  transition: all 260ms cubic-bezier(.2,.8,.2,1);
+}
+button.desk:hover { transform: scale(1.03); }
+button.desk.active { border: 2px solid @accent; box-shadow: 0 0 0 4px alpha(@accent, 0.18), 0 12px 32px rgba(60,70,130,0.2); }
+.desk-label { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 3px; color: @ink2; }
+.desk-empty { color: @ink3; font-size: 12px; }
+
+/* ---------- settings ---------- */
+window.settings {
+  background-color: rgba(246, 247, 253, 0.80);
+  background-image: linear-gradient(135deg, rgba(220,230,252,0.55), rgba(240,226,244,0.55));
+}
+.sidebar-wrap { padding: 16px 10px; min-width: 210px; background: rgba(255,255,255,0.35); border-right: 1px solid rgba(255,255,255,0.8); }
+list.sidebar { background: transparent; }
+list.sidebar row { border-radius: 10px; padding: 8px 10px; margin: 1px 0; }
+list.sidebar row:selected { background: rgba(255,255,255,0.85); box-shadow: 0 1px 4px rgba(60,70,130,0.12); }
+list.sidebar row label { font-size: 14px; font-weight: 500; }
+.settings-page { padding: 28px 34px; }
+.settings-h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; }
+.settings-card {
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(60,70,130,0.08), inset 0 1px 0 #fff;
+}
+.caption { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 1.5px; color: @ink3; }
+.dim { color: @ink2; }
+.kbd {
+  font-family: "JetBrains Mono", monospace; font-size: 12px;
+  padding: 3px 9px; border-radius: 8px;
+  background: rgba(255,255,255,0.9); border: 1px solid rgba(30,34,53,0.10);
+}
+button.pill-button {
+  border-radius: 99px; padding: 6px 16px;
+  background-image: linear-gradient(160deg, shade(@accent, 1.15), @accent);
+  border: none; box-shadow: 0 2px 8px alpha(@accent, 0.35);
+}
+button.pill-button label { color: #fff; font-weight: 600; }
+button.pill-button:disabled { background-image: none; background: rgba(30,34,53,0.08); box-shadow: none; }
+button.pill-button:disabled label { color: @ink2; }
+button.swatch {
+  min-width: 46px; min-height: 46px; border-radius: 99px; padding: 0;
+  border: 3px solid rgba(255,255,255,0.95);
+  box-shadow: 0 2px 8px rgba(60,70,130,0.15);
+}
+button.swatch:checked { box-shadow: 0 0 0 3px @ink, 0 2px 8px rgba(60,70,130,0.15); }
+button.swatch-ice   { background: #a9c8f2; }
+button.swatch-rose  { background: #f3c1cd; }
+button.swatch-peach { background: #f6d4b0; }
+button.swatch-lilac { background: #cfc4f1; }
+button.swatch-sage  { background: #cbd8c5; }
+button.wall-thumb { padding: 0; border-radius: 14px; border: 2px solid rgba(255,255,255,0.9); background: transparent; }
+button.wall-thumb picture { border-radius: 12px; }
+.wordmark { font-size: 40px; letter-spacing: -1px; }
+.tagline { font-size: 16px; color: @ink2; }
+switch:checked { background: @accent; }
