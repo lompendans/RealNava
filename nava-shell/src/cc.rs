@@ -83,10 +83,8 @@ fn set_on(btn: &gtk::Button, on: bool) {
 
 impl ControlCenter {
     pub fn new(app: &gtk::Application, open_settings: Rc<dyn Fn()>, cfg_toggle: Rc<dyn Fn(&str) -> bool>) -> Rc<Self> {
-        // Drops down from the status pill: same left edge (the bar's 10px
-        // padding), just below the pill.
-        let popup = Popup::new(app, "nava-cc", gtk::Align::Start, gtk::Align::Start, 46, "cc-catcher");
-        popup.panel.set_margin_start(10);
+        // A centered sheet that hangs from the top bar; pull down to reveal.
+        let popup = Popup::new_pull_down(app, "nava-cc", 44, "cc-catcher");
         popup.panel.add_css_class("glass");
         popup.panel.add_css_class("cc");
 

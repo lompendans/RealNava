@@ -36,7 +36,9 @@ alive() { kill -0 $SHELL_PID 2>/dev/null || { echo "nava-shell DIED"; tail -20 "
 for s in $STEPS; do
     case $s in
         desktop)      shot desktop ;;
-        cc)           timeout 5 nava-shell msg cc; echo "msg rc=$?"; sleep 1.5; alive; shot cc; nava-shell msg cc; sleep 0.5 ;;
+        cc)           timeout 5 nava-shell msg cc; echo "msg rc=$?"; sleep 1.5; alive; shot cc; nava-shell msg cc; sleep 0.8 ;;
+        cc-pull)      nava-shell msg "cc-peek 45"; sleep 1; alive; shot cc-pull45
+                      nava-shell msg "cc-peek 80"; sleep 1; shot cc-pull80; nava-shell msg cc; sleep 0.8 ;;
         launcher)     nava-shell msg launcher; sleep 1.5; alive; shot launcher ;;
         launcher-term) wtype term 2>/dev/null || true; sleep 1; shot launcher-term; nava-shell msg launcher; sleep 0.5 ;;
         overview)     nava-shell msg overview; sleep 1.5; alive; shot overview; nava-shell msg overview; sleep 0.5 ;;

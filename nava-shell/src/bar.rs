@@ -18,7 +18,7 @@ pub struct Bar {
 }
 
 impl Bar {
-    pub fn new(app: &gtk::Application, on_status: Rc<dyn Fn()>, on_pull: Rc<dyn Fn()>) -> Rc<Self> {
+    pub fn new(app: &gtk::Application, on_status: Rc<dyn Fn()>, pull: Rc<crate::popup::Popup>) -> Rc<Self> {
         let win = gtk::ApplicationWindow::new(app);
         win.init_layer_shell();
         win.set_layer(Layer::Top);
@@ -27,7 +27,7 @@ impl Bar {
         win.set_anchor(Edge::Left, true);
         win.set_anchor(Edge::Right, true);
         win.set_keyboard_mode(KeyboardMode::None);
-        win.auto_exclusive_zone_enable();
+        win.set_decorated(false);
         win.add_css_class("nava-surface");
 
         let center = gtk::CenterBox::new();
@@ -80,18 +80,70 @@ impl Bar {
         clock.append(&batt_icon);
         center.set_end_widget(Some(&clock));
 
-        // "Pull down. Everything's right there."
-        let drag = gtk::GestureDrag::new();
-        drag.connect_drag_update(move |g, _, dy| {
-            if dy > 24.0 {
-                g.set_state(gtk::EventSequenceState::Claimed);
-                g.reset();
-                on_pull();
-            }
-        });
-        mid.add_controller(drag);
+        // The bar's surface: the visible bar at the top, plus (only during a
+        // pull) transparent space below it so the pointer never leaves this
+        // surface mid-drag. Hyprland hands pointer focus to whatever surface is
+        // under the pointer, and a drag split across two surfaces loses its
+        // release. The reserved screen space always stays the bar's height.
+        let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        center.set_valign(gtk::Align::Start);
+        root.append(&center);
+        let (_, bar_h, _, _) = center.measure(gtk::Orientation::Vertical, -1);
+        win.set_exclusive_zone(bar_h.max(1));
 
-        win.set_child(Some(&center));
+        // "Pull down. Everything's right there."
+        // Dragging down anywhere on the bar pulls the Control Center sheet
+        // down with the pointer; releasing snaps it open or back up.
+        const DEAD_ZONE: f64 = 6.0;
+        let pulling = Rc::new(std::cell::Cell::new(false));
+        let stretch = {
+            let root = root.clone();
+            move |on: bool| {
+                let h = if on {
+                    gdk_monitor_height(&root).unwrap_or(1080)
+                } else {
+                    -1
+                };
+                root.set_size_request(-1, h);
+            }
+        };
+        let drag = gtk::GestureDrag::new();
+        {
+            let (p, pulling, stretch) = (pull.clone(), pulling.clone(), stretch.clone());
+            drag.connect_drag_update(move |g, _, dy| {
+                if !pulling.get() {
+                    if dy <= DEAD_ZONE {
+                        return;
+                    }
+                    g.set_state(gtk::EventSequenceState::Claimed);
+                    pulling.set(true);
+                    stretch(true);
+                    p.drag_begin();
+                }
+                p.drag_update(dy - DEAD_ZONE);
+            });
+        }
+        // However a pull ends (release or cancel), shrink the bar back so it
+        // never blocks the screen.
+        {
+            let pulling = pulling.clone();
+            pull.set_on_pull_end(move || {
+                pulling.set(false);
+                stretch(false);
+            });
+        }
+        {
+            let p = pull.clone();
+            drag.connect_drag_end(move |_, _, _| {
+                p.drag_end();
+            });
+        }
+        drag.connect_cancel(move |_, _| {
+            pull.drag_end();
+        });
+        center.add_controller(drag);
+
+        win.set_child(Some(&root));
         let bar = Rc::new(Bar { win, dots, title, time, date, batt_label, batt_icon, batt_fill });
         bar.tick();
         bar.win.present();
@@ -141,6 +193,14 @@ impl Bar {
         }
         self.title.set_text(if title.is_empty() { "Nava OS" } else { title });
     }
+}
+
+/// Height of the monitor a widget is on.
+fn gdk_monitor_height(w: &impl IsA<gtk::Widget>) -> Option<i32> {
+    let surface = w.as_ref().native()?.surface()?;
+    let display = w.as_ref().display();
+    let monitor = display.monitor_at_surface(&surface)?;
+    Some(monitor.geometry().height())
 }
 
 /// Friendly names for the bar title.

@@ -129,10 +129,16 @@ hl.layer_rule({
     ignore_alpha = 0.08,
 })
 hl.layer_rule({
-    -- panels drop in from where they're anchored, on the Nava curve
-    name = "nava-panels-motion",
-    match = { namespace = "^nava-(cc|launcher)$" },
+    -- the command bar drops in from the top on the Nava curve
+    name = "nava-launcher-motion",
+    match = { namespace = "^nava-launcher$" },
     animation = "slide top",
+})
+hl.layer_rule({
+    -- the Control Center slides itself (it follows a pull-down drag)
+    name = "nava-cc-own-motion",
+    match = { namespace = "^nava-cc$" },
+    no_anim = true,
 })
 hl.layer_rule({
     name = "nava-notifications",

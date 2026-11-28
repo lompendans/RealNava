@@ -120,6 +120,11 @@ impl Shell {
                 "settings" => open_settings(),
                 "reload" => self.reload(),
                 "quit" => self.app.quit(),
+                peek if peek.starts_with("cc-peek ") => {
+                    // Test hook: hold the Control Center part-way pulled down.
+                    let pct: f64 = peek[8..].trim().parse().unwrap_or(50.0);
+                    self.cc.popup.peek(pct / 100.0);
+                }
                 other => eprintln!("nava-shell: unknown command {other:?}"),
             },
         }
@@ -242,11 +247,7 @@ fn run_shell() -> glib::ExitCode {
             let cc = cc.clone();
             Rc::new(move || cc.popup.toggle())
         };
-        let pull_cc: Rc<dyn Fn()> = {
-            let cc = cc.clone();
-            Rc::new(move || cc.popup.show())
-        };
-        let bar = bar::Bar::new(app, open_cc, pull_cc);
+        let bar = bar::Bar::new(app, open_cc, cc.popup.clone());
         let dock = dock::Dock::new(app, &cfg.dock);
         let launcher = launcher::Launcher::new(app);
         let overview = overview::Overview::new(app);

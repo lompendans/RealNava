@@ -4,7 +4,8 @@
 #   .\run-vm.ps1 -Bios           legacy BIOS boot instead of UEFI
 # Uses the Windows Hypervisor Platform (WHPX) when available, else software emulation.
 # A QEMU monitor listens on 127.0.0.1:4444 (e.g. "screendump shot.ppm").
-param([switch]$Disk, [switch]$Bios, [int]$MemoryMB = 4096, [int]$Cpus = 4)
+#   .\run-vm.ps1 -RelativeMouse  PS/2-style mouse (for scripted drags via the monitor)
+param([switch]$Disk, [switch]$Bios, [switch]$RelativeMouse, [int]$MemoryMB = 4096, [int]$Cpus = 4)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -23,13 +24,14 @@ $qargs = @(
     "-m", "$MemoryMB",
     "-vga", "none", "-device", "virtio-vga,xres=1920,yres=1080",
     "-display", "sdl",
-    "-device", "qemu-xhci", "-device", "usb-tablet",
+    "-device", "qemu-xhci",
     "-nic", "user,model=virtio-net-pci",
     "-audiodev", "dsound,id=snd", "-device", "intel-hda", "-device", "hda-output,audiodev=snd",
     "-cdrom", $iso.FullName,
     "-boot", "d",
     "-monitor", "tcp:127.0.0.1:4444,server=on,wait=off"
 )
+if (-not $RelativeMouse) { $qargs += @("-device", "usb-tablet") }
 if (-not $Bios) {
     $vars = "vm\nava-vars.fd"
     if (-not (Test-Path $vars)) { Copy-Item (Join-Path $qemuDir "share\edk2-i386-vars.fd") $vars }

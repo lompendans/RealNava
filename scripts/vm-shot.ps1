@@ -2,7 +2,8 @@
 #   .\scripts\vm-shot.ps1 shot.png            screenshot
 #   .\scripts\vm-shot.ps1 -Keys "ret"         send keys (QEMU sendkey names, space separated)
 #   .\scripts\vm-shot.ps1 -Text "ls -la"      type a line and press Enter
-param([string]$Out = "vm\shot.png", [string]$Keys = "", [string]$Text = "", [int]$WaitSeconds = 0)
+#   .\scripts\vm-shot.ps1 -Raw "mouse_move 0 40;mouse_button 1"   raw monitor commands
+param([string]$Out = "vm\shot.png", [string]$Keys = "", [string]$Text = "", [string]$Raw = "", [int]$WaitSeconds = 0)
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot)
 if ($WaitSeconds -gt 0) { Start-Sleep -Seconds $WaitSeconds }
@@ -17,6 +18,10 @@ function Send-Monitor([string[]]$Commands) {
     $c.Close()
 }
 
+if ($Raw) {
+    Send-Monitor ($Raw.Split(";") | ForEach-Object { $_.Trim() })
+    return
+}
 if ($Text) {
     $map = @{ ' '='spc'; '.'='dot'; '/'='slash'; '-'='minus'; ';'='semicolon'; ':'='shift-semicolon'
               '&'='shift-7'; '>'='shift-dot'; '<'='shift-comma'; '|'='shift-backslash'; '_'='shift-minus'
